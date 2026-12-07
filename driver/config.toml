@@ -1,0 +1,164 @@
+title = "Alpaca Benro Polaris Driver (Telescope)"
+
+[network]
+polaris_auto_retry = true                   # 连接Polaris失败时：true=持续重试，false=等待Alpaca Pilot重新建立连接。
+enable_remote_shutdown = true               # 允许Alpaca Pilot关闭驱动运行所在的计算机（Polaris:ShutdownOS指令）。
+polaris_ip_address = '192.168.0.1'          # 百诺Polaris热点WiFi的IP地址。
+polaris_port = 9090                         # 百诺Polaris设备监听的端口号。
+polaris_wifi_password = ''                  # Polaris热点的WPA2密码，用于驱动程序接入该热点（仅Windows系统）。留空代表热点为开放无密码。
+enable_restapi = true                       # 开启Alpaca REST API服务（该项为必需，请勿关闭）。
+enable_socket = true                        # 开启Alpaca Pilot WebSocket服务。
+enable_discovery = true                     # 开启Alpaca设备发现服务，方便各类软件自动找到本驱动。
+enable_mdns = true                          # 通过mDNS协议在局域网广播Alpaca Pilot服务，访问地址格式为 http://<mdns_name>.
+mdns_name = 'ap.local'                      # mDNS广播的设备名称（名称末尾固定为.local）。
+enable_pilot = true                         # 开启Alpaca Pilot网页管理服务。
+enable_synscan = true                       # 开启SynScan协议服务，供虚拟天文馆Stellarium、SkySafari软件使用。
+enable_rest_https = false                   # 通过HTTPS提供Alpaca REST API服务（NINA软件需要在：选项>设备>ASCOM Alpaca发现>启用HTTPS 同步开启）。
+enable_https = false                        # 使用自签名证书，为Alpaca Pilot及其WebSocket提供HTTPS/WSS加密访问。
+alpaca_pilot_https_port = 443               # enable_https开启时，Alpaca Pilot的HTTPS端口。
+alpaca_pilot_http_port  = 80                # enable_https关闭时，Alpaca Pilot的HTTP端口。
+alpaca_restapi_port = 5555                  # Alpaca REST API服务端口。
+alpaca_socket_port = 5556                   # Alpaca Pilot WebSocket服务端口。
+alpaca_discovery_port = 32227               # Alpaca设备发现UDP端口。
+stellarium_synscan_port = 10001             # SynScan协议服务端口（用于Stellarium、SkySafari）。
+stellarium_synscan_ip_address = ''          # SynScan服务绑定监听IP：''=监听全部网卡地址，'127.0.0.1'=仅本机访问。
+alpaca_restapi_ip_address = ''              # Alpaca REST API绑定监听IP：''=监听全部网卡地址，'127.0.0.1'=仅本机访问。
+preset_action = ''                          # 由Alpaca Pilot填写，执行预设操作：格式'<动作>_<类型>'，动作可选save保存 / load加载 / delete删除；类型loc观测点 / pano全景拼接。执行完成自动重置为空。
+preset_name = ''                            # 需要操作的预设方案名称。
+
+[server]
+language = 'zh-CN'                          # Alpaca Pilot界面语言（BCP 47编码），例如'zh-CN'简体中文。留空使用英文。语言包存放于本配置同级的locales文件夹（例：locales/zh-CN.json）。
+location_source = 'browser'                 # Alpaca Pilot获取观测地点坐标的来源：'browser'浏览器定位服务；'gps'外接GPS接收机。
+gps_provider = 'nmea'                        # GPS接收机通信协议：'nmea'串口/USB通用协议，全平台支持；'gpsd'仅Linux平台；'ubx'UBLOX串口协议。
+gpsd_host = '127.0.0.1'                     # GPSD服务主机地址或IP。
+gpsd_port = 2947                             # GPSD服务TCP端口。
+gps_serial_device = ''                      # GPS串口设备名（Windows如COM9；Linux如/dev/ttyACM0），在Alpaca Pilot的GPS接收机设置页面选择。
+gps_serial_baudrate = 9600                   # GPS串口波特率。
+gps_max_attempts = 5                        # GPS最大读取尝试次数（范围1‑20）；需要获取到3次一致定位结果才算定位成功。
+gps_retry_max_delay = 15.0                  # GPS两次读取之间最大等待秒数；每两次尝试后等待时间翻倍。
+location_list   = ''                        # 已保存观测点名称，使用|分隔排序，用于Alpaca Pilot观测点下拉列表。
+location = 'Sydney Observatory, Australia'  # 观测站点名称，可填写任意文本。
+site_latitude = -33.8598874                 # 观测点纬度（度，北纬为正，WGS84坐标系）。
+site_longitude = 151.2021771                # 观测点经度（度，东经为正，WGS84坐标系）。
+site_elevation = 39                         # 观测点海拔高度，单位米，基于平均海平面。
+site_pressure = 1010                        # 大气压，单位毫巴，用于大气折射修正。1010为标准大气压；填0关闭折射修正。
+focal_length = 800                          # 镜头或望远镜焦距，单位毫米。
+focal_ratio = 11.0                          # 镜头/望远镜焦比（焦距÷通光口径）。
+verbose_driver_exceptions = true            # 驱动报错时输出更详尽错误信息。
+default_azimuth = '180'                     # Alpaca Pilot罗盘、单星对齐的默认方位角，文本格式：十进制度数'180' 或者度:分:秒格式'180:30:00'。
+default_altitude = '45'                     # Alpaca Pilot单星对齐默认高度角，文本格式：十进制度数'45' 或者度:分:秒格式'45:30:00'。
+
+[panorama]
+pano_list = ''                              # 已保存全景拼接方案名称，使用|分隔排序，用于Alpaca Pilot全景方案下拉列表。
+pano_name = ''                              # 当前这套全景拼接配置的命名。
+sensor_size = 'Full Frame (36 × 24 mm)'     # 相机传感器尺寸，仅用于面板间隔计算器。
+panel_overlap = '30%'                       # 相邻拼接画面重叠比例，仅用于面板间隔计算器。
+show_panels = false                         # 是否在控制面板仪表盘上显示全景网格的画面导航控件。
+cols = 3                                    # 马赛克拼接横向画面数量（2‑14）。
+rows = 1                                    # 马赛克拼接纵向画面数量（1‑3）。
+hstep = 40.0                                # 相邻画面中心点水平间隔角度。
+vstep = 25.0                                # 相邻画面中心点垂直间隔角度。
+first = 0                                   # 编号1画面起始角落：0=左上角，1=右上角，2=左下角，3=右下角。
+order = 0                                   # 画面拍摄顺序：0=逐行拍摄，1=逐列拍摄，2=蛇形往返拍摄。
+track = 0                                   # 移动到每一张画面后的旋转与跟踪模式：0=地平线模式，不跟星；1=天空模式，地平线锁定；2=天空模式，赤道天体跟踪；3=天空模式，银河跟踪。
+anchor = 0                                  # 马赛克拼接哪一处对齐参考坐标：0=拼接画面中心；数字n代表第n号画面。
+ref_action = ''                             # 设置为'update'，会把赤道仪当前位置设为拼接参考位置；执行后自动重置为空。
+ref = 0                                     # 参考坐标系：0=方位角/高度角/滚转角；1=赤经/赤纬/位置角；2=银经/银纬/银河位置角；3=M1/M2/M3电机原始位置。
+r1 = 90.0                                   # 参考位置第一轴（方位角 / 赤经 / 银经 / M1电机）。
+r2 = 5.0                                    # 参考位置第二轴（高度角 / 赤纬 / 银纬 / M2电机）。
+r3 = 0.0                                    # 参考位置第三轴（滚转角 / 位置角 / 银河位置角 / M3电机）。
+panel = 3                                   # 当前画面编号：0=拼接中心，n=第n号画面。
+
+[control]
+advanced_control = true                     # 开启驱动高级控制功能；下方所有高级特性都要求此项为true。
+advanced_kf = true                          # 使用卡尔曼滤波器平滑Polaris位置测量数据。
+advanced_rotator = true                     # 启用ASCOM Alpaca旋转器接口，支持旋转构图（需要开启advanced_tracking跟踪功能）。
+advanced_slewing = true                     # 由驱动处理微动(jog)移动指令，而非交给Polaris硬件本身。
+advanced_goto = true                        # 由驱动处理Goto寻星指令，而非交给Polaris硬件本身。
+advanced_tracking = true                    # 由驱动控制天体跟踪，而非交给Polaris硬件本身。
+advanced_pulse_guiding = true               # 接收ASCOM Alpaca脉冲导星指令，可配合PHD2等导星软件（需要开启advanced_tracking）。
+advanced_pulse_pec_tuning = true            # 利用脉冲导星的偏移量自动调校PEC周期误差补偿模型。
+pec_ignore_guider_calibration = true        # PEC补偿忽略导星软件校准动作（PHD2、CCDciel识别特征：连续3次以上单轴脉冲，每次脉冲时长等于或1.5倍上一次）。
+advanced_sync_guiding = true                # 同步导星：将没有伴随Goto的图像解析同步，视作导星修正量（需要advanced_tracking开启）。
+advanced_alignment = true                   # 使用多点QUEST对齐算法模型，而不使用Polaris原生单点对齐。
+advanced_scc_enabled = true                 # 寻星归位修正Slew and Center Correction，减少“寻星‑居中”重复循环次数，算法由advanced_scc_choice选择。
+advanced_scc_choice = 2                     # 寻星归位修正算法：0=清零上一次残差；1=局部高斯拟合修正；2=同步导星式修正。
+advanced_align_mac = true                   # 机械对齐修正MAC：通过对齐拟合M2/M3电机偏移量以及M2电机刻度系数；false则仅使用旋转角度的QUEST算法。
+advanced_eq_mode = false                    # 测试实验性功能：Polaris架在赤道楔块上，M1轴对准北天极使用赤道模式。
+advanced_eq_mode_visible = false            # 测试实验性功能：在Alpaca Pilot设置界面显示赤道模式开关。
+advanced_orbitals = true                    # 支持按照天体自身非恒星速率跟踪移动天体：太阳、月球、行星、人造卫星、彗星。
+orbital_lead_sec = 0.3                      # 跟踪移动天体时提前量（秒），补偿控制回路延迟，建议区间0.2‑0.4秒。
+advanced_pec_drift = true                   # PEC漂移修正：从导星数据学习慢速漂移并自动补偿。
+advanced_pec_worm = true                    # PEC蜗轮齿误差补偿：读取data/worm_profile.json，补偿每台电机蜗轮周期性误差。
+coordinated_speed_control = true            # 协同速度控制：统一电机速度管理、预规划Goto轨迹、带加速度曲线微动；Goto过程关闭PID积分累积。
+advanced_backlash = true                    # 齿隙回差补偿：Goto结束消除齿轮间隙（依赖coordinated_speed_control协同速度控制；跟踪换向动作不生效）。
+backlash_deg = [0.04, 0.12, 0.08]           # M1/M2/M3每个电机齿轮回差角度；蜗轮实测回差大约分别125‑160角秒、280‑620角秒、310角秒。
+restore_tracking_on_restart = true          # 驱动重启后，如果10分钟内保存过跟踪状态，则自动恢复天体跟踪。
+pec_tau_sec = 450                           # PEC漂移速率估算平滑时间常数（秒），450秒等于7分30秒。
+pec_reversal_pause = true                   # 电机跟踪换向时，PEC暂停学习（即使开启齿隙补偿也生效）。
+pec_reversal_lead_sec = 120                 # 电机换向点之前多少秒就开始暂停PEC学习；电机减速过程齿轮卸载。
+pec_reversal_backlash_deg = 0.2             # 电机转过换向点该角度之后，PEC才恢复学习；实测回差约150‑620角秒。
+kf_measure_noise = [ 0.0031622776601683794, 0.00630957344480193,   0.01584893192461114,    0.001584893192461114,  0.0031622776601683794, 0.2547885891542383 ] # 卡尔曼滤波器测量噪声：依次M1/M2/M3位置噪声，M1/M2/M3速度噪声。
+kf_goto_noise_scale = 0.1                   # Goto寻星或者旋转期间，卡尔曼滤波器位置测量噪声乘以该系数；正常跟踪状态保持kf_measure_noise原值。
+kf_process_noise = [ 5.011872336272725e-05, 7.943282347242822e-05, 0.00012589254117941674, 0.0001,                0.0001,                0.0001 ] # 卡尔曼滤波器过程噪声：依次M1/M2/M3位置噪声，M1/M2/M3速度噪声。
+measurement_dt = 0.2                        # Polaris硬件输出位置信息(518消息)的间隔，硬件固定，单位秒。
+measurement_catchup_max_dt = 2.0            # 位置消息最大允许中断间隔秒数；超过该时间判定通信中断。
+pid_Kp = [1.0, 1.0, 1.0]                    # PID比例增益 M1/M2/M3：位置误差越大输出控制力越强。
+pid_Ki = [0.07, 0.07, 0.07]                 # PID积分增益 M1/M2/M3：持续存在误差时逐步增强控制输出。
+pid_Kd = [0.5, 0.5, 0.8]                    # PID微分增益 M1/M2/M3：阻尼抑制抖动；电机运动越快阻尼越大。
+pid_Ke = 0.4                                # PID输出平滑系数（0=关闭；0.4代表混合40%上一次输出值）。
+pid_Kc = 0.75                               # PID判定“到达目标”的误差阈值，单位角分。
+pid_Ka = 0.0                                # 所有电机最大加速度(deg/s²)；建议0.5‑5.0；写0.0使用硬件默认5。必须填写小数。
+pid_Kv = 0.0                                # 所有电机最大寻星速度(0.0‑8.5 deg/s)；写0.0使用设备校准得到的最大速度。必须填写小数。
+pid_Kt = 0.2                                # PID死区时间（秒）：测量反馈滞后于电机实际动作的延迟。
+pid_Kl = 0.15                               # PID电机滞后时间常数（秒）：电机平滑变速的时间；全部电机合计总延迟约0.2‑0.4秒，Goto轨迹规划会补偿该两项延迟。
+zeta_safety_margin = 10                     # 电机硬限位内侧安全余量（角度），防止线缆过度缠绕。
+z1_min_limit = -270                         # M1电机最小转动限制（度）。
+z1_max_limit = +270                         # M1电机最大转动限制（度）。
+z2_min_limit = -55                          # M2电机最小转动限制（度）。
+z2_max_limit = +37                          # M2电机最大转动限制（度）。
+z3_min_limit = -270                         # M3电机最小转动限制（度）。
+z3_max_limit = +270                         # M3电机最大转动限制（度）。
+m1_park = 0.0                               # M1电机保存的停机归位角度（度）。
+m2_park = 0.0                               # M2电机保存的停机归位角度（度）。
+m3_park = 0.0                               # M3电机保存的停机归位角度（度）。
+guide_rate_ra = 1.0                         # 赤经导星速率，倍数为恒星周日速率。
+guide_rate_dec = 1.0                        # 赤纬导星速率，倍数为恒星周日速率。
+
+[models]
+# 机械对齐修正MAC模型说明：每次同步对齐会拟合M2/M3零点偏移；每台Polaris实测M2刻度系数偏差约+0.3‑2.2%；本处填写初始值，每次同步对齐如果拟合效果更好会自动更新。
+align_m2_scale    =     1.0                 # M2电机刻度初始系数：M2实际转动角度会比设备上报角度放大该系数（参考45°附近工况）。
+
+[device]
+tracking_settle_time = 16                   # 重启恒星跟踪之后，需要等待该秒数，才标记Goto寻星完成。
+aiming_adjustment_enabled = false           # 开启微小补偿，改善目标指向精度。
+aiming_adjustment_time = 2                  # 将赤经赤纬换算方位高度角的提前秒数，用于等待跟踪状态稳定。
+aim_max_error_correction = 0.5              # 方位‑高度角模式下，驱动允许修正的最大指向误差，单位度。
+aiming_adjustment_az = -0.0300750663        # 方位角初始指向补偿（度）；填0关闭补偿。
+aiming_adjustment_alt = 0.0195474932        # 高度角初始指向补偿（度）；填0关闭补偿。
+
+[logging]
+log_dir = ''                                # 日志文件存储文件夹；''代表使用驱动程序同级logs文件夹。
+log_level = 'INFO'                          # 日志输出最低等级，例如'INFO'信息级别。
+log_to_file = true                          # 日志写入alpaca.log，旧日志自动命名alpaca.1、alpaca.2循环保存，由num_keep_logs控制数量。
+log_to_stdout = true                        # 同时把日志输出到控制台窗口。
+log_alpaca_protocol = true                  # 记录收发的ASCOM Alpaca望远镜协议报文。
+log_rotator_protocol = true                 # 记录收发的ASCOM Alpaca旋转器协议报文。
+log_alpaca_discovery = false                # 记录Alpaca设备发现、管理消息以及WebSocket订阅、取消订阅、超时事件。
+log_synscan_protocol = true                 # 记录Stellarium SynScan二进制协议收发报文。
+log_alpaca_actions = true                   # 记录Alpaca设备动作指令（高频轮询动作例如Polaris:ConfigFetch；高频轮询日志开关请看log_alpaca_polling）。
+log_polaris_ble = false                     # 记录百诺Polaris蓝牙BLE收发报文。
+log_polaris_protocol = false                # 记录百诺Polaris原生通信协议报文。
+log_pulse_guiding = false                   # 记录ASCOM Alpaca脉冲导星消息。
+log_alpaca_polling = false                  # 记录天文软件（如NINA）高频轮询Alpaca设备的日志。
+log_synscan_polling = false                 # 记录Stellarium等SynScan软件高频轮询日志。
+log_polaris_polling = false                 # 记录高频读取百诺Polaris硬件状态的日志。
+log_quest_model = true                      # 记录多点QUEST对齐模型各个同步点权重。
+log_orbital_queries = true                  # 记录JPL Horizons、CelesTrak移动天体轨道查询记录。
+log_gps_receiver = false                    # 记录GPS接收机原始报文(NMEA/UBX/GPSD)以及每一次定位尝试结果。
+log_pec = true                              # 记录PEC周期误差补偿运行日志。
+log_heartbeat = false                       # 心跳超时输出堆栈追踪，同时记录耗时超过100ms的垃圾回收。
+log_position = false                        # 每一个控制周期（跟踪时约200ms）完整输出卡尔曼滤波KFLOG、PID PIDLOG全部遥测数据。
+log_hardware_unit_tests = false             # 允许单元测试脚本向Polaris发送真实控制指令（会带动赤道仪转动）。
+max_size_mb = 20                            # 单个日志文件最大大小，单位MB。
+num_keep_logs = 20                          # 保留旧日志文件最大数量。

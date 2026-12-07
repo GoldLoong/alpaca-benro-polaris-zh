@@ -1,0 +1,1 @@
+import{C as e,F as t,N as n}from"./create-CULYabUc.js";import{i as r}from"./vm-BPM1nlEr.js";function i(){let i=null,a=e();function o(){i!==null&&(clearTimeout(i),i=null)}return t(o),n(o),{removeTimeout:o,registerTimeout(e,t){o(),r(a)||(i=setTimeout(()=>{i=null,e()},t))}}}export{i as t};

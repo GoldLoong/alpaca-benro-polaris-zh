@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+
+docker_build() {
+    local -n docker_build_BUILD="${1:?}"
+    local docker_build_PROGRESS="${2:?}"
+    local docker_build_DOCKERFILE_PATH="${3:?}"
+    local -n docker_build_IMAGE_NAME="${4:?}"
+    local -n docker_build_ASTRO_PLATFORM="${5:?}"
+    local docker_build_CONTEXT_PATH="${6:?}"
+
+    # Build if the image doesn't exist or if requested.
+    if [ "${docker_build_BUILD}" != "true" ]; then
+        if docker inspect "${docker_build_IMAGE_NAME}" > /dev/null 2>&1; then
+            return 0
+        fi
+    fi
+
+    # --progress is only understood by the BuildKit/buildx builder, not the legacy builder
+    # that plain `docker build` falls back to when the buildx plugin isn't installed.
+    if [ "${docker_build_PROGRESS}" == "true" ] && docker buildx version > /dev/null 2>&1; then
+        docker_build_PROGRESS="--progress plain"
+    else
+        docker_build_PROGRESS=""
+    fi
+
+    read -d '' DOCKER_BUILD_COMMAND <<EOM
+docker build \
+    ${docker_build_PROGRESS} \
+    -f "${docker_build_DOCKERFILE_PATH}" \
+    --build-arg ASTRO_PLATFORM=${docker_build_ASTRO_PLATFORM} \
+    -t "${docker_build_IMAGE_NAME}" \
+    "${docker_build_CONTEXT_PATH}"
+EOM
+
+    eval "${DOCKER_BUILD_COMMAND}"
+}
+
+docker_run() {
+    local -n docker_run_IMAGE_NAME="${1:?}"
+    local -n docker_run_IMAGE_FULL="${2:?}"
+    local time_zone="${3:?}"
+
+    read -d '' DOCKER_RUN_COMMAND <<EOM
+docker run -it --rm \
+    --name "${docker_run_IMAGE_NAME}" \
+    -e "TZ=${time_zone}" \
+    ${DOCKER_RUN_OPTIONS} \
+    "${docker_run_IMAGE_FULL}"
+EOM
+
+    eval "${DOCKER_RUN_COMMAND}"
+}
+
+help_exit() {
+    local help_exit_REQUESTED="${1:?}"
+
+    echo "${USAGE}"
+
+    if [ "${help_exit_REQUESTED}" == "true" ]; then
+        exit 0
+    fi
+
+    exit 1
+}
+

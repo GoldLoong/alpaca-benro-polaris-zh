@@ -1,0 +1,1 @@
+import{i as e,t}from"./device-BA8sZ0v5.js";var n=async()=>{e.appVisible=!document.hidden,await t().connectRestAPI()};export{n as default};
