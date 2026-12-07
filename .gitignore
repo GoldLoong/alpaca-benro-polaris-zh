@@ -12,6 +12,7 @@ workspace.code-workspace
 
 # Alpaca Logs, Performance and Custom data
 data/*
+!data/catalog.sample.json
 logs/*
 
 # PID tuning harness: keep results.jsonl (small, durable summary log) in git,
